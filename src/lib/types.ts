@@ -17,7 +17,10 @@ export type PoolLeg = {
   departure_time: string;
   boarding_time: string;
   arrival_time: string;
+  status: string | null;
 };
+
+export type Verification = "self_reported" | "boarding_pass";
 
 export type ChatMessage = {
   id: number;

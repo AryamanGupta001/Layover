@@ -23,7 +23,7 @@ export default async function HomePage() {
         <h2>How it works</h2>
         <ol>
           <li>Verify your email with a one-time code and set up a short profile.</li>
-          <li>Pick your airline and enter your PNR. Add your connecting flights too, if you have any.</li>
+          <li>Enter your airline, flight number and date, or scan your boarding pass. Add connecting flights too, if you have any.</li>
           <li>We pool you with people finishing their trip at the same airport in the same landing window.</li>
           <li>Chat with them while you board, fly, and land.</li>
         </ol>

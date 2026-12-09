@@ -17,15 +17,24 @@ export function computeStatus(legs: PoolLeg[], now: number): Status {
     detail: "You landed together with the travelers below. Say hello.",
     target: null,
   };
+  const cancelled = legs.find((leg) => leg.status && /^cancel/i.test(leg.status));
+  if (cancelled) {
+    return {
+      title: "This flight was cancelled",
+      detail: `${cancelled.flight_number}: ${cancelled.origin_airport} to ${cancelled.destination_airport}. Check with your airline.`,
+      target: null,
+    };
+  }
   if (now >= at(last.arrival_time)) return landed;
 
   for (const leg of legs) {
     const route = `${leg.flight_number}: ${leg.origin_airport} to ${leg.destination_airport}`;
+    // No flight data source publishes real boarding times, so boarding is an estimate: about 40 minutes before departure.
     if (now < at(leg.boarding_time)) {
-      return { title: "Boarding starts in", detail: route, target: at(leg.boarding_time) };
+      return { title: "Boarding expected in", detail: `${route} (estimated)`, target: at(leg.boarding_time) };
     }
     if (now < at(leg.departure_time)) {
-      return { title: "Boarding now. Boarding closes in", detail: route, target: at(leg.departure_time) };
+      return { title: "Boarding should be open. Departure in", detail: route, target: at(leg.departure_time) };
     }
     if (now < at(leg.arrival_time)) {
       const soon = at(leg.arrival_time) - now <= ABOUT_TO_LAND_MS;
@@ -76,9 +85,10 @@ export default function FlightStatus({ legs }: { legs: PoolLeg[] }) {
         {legs.map((leg) => (
           <p key={leg.leg_index} style={{ margin: "0 0 8px" }}>
             <strong>{leg.flight_number}</strong> {leg.origin_airport} to {leg.destination_airport}
+            {leg.status && leg.status !== "Expected" && <span className="tag" style={{ marginLeft: 8 }}>{leg.status}</span>}
             <span className="muted">
               {" "}
-              · boards <LocalTime iso={leg.boarding_time} timeOnly /> · departs <LocalTime iso={leg.departure_time} /> ·
+              · boards about <LocalTime iso={leg.boarding_time} timeOnly /> · departs <LocalTime iso={leg.departure_time} /> ·
               lands <LocalTime iso={leg.arrival_time} />
             </span>
           </p>

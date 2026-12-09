@@ -105,3 +105,35 @@ textarea { min-height: 90px; resize: vertical; }
 .chat-form { display: flex; gap: 8px; margin-top: 12px; }
 .chat-form input { flex: 1; }
 .chat-form .btn { margin-top: 0; }
+
+/* ---------- Journey form: scanner, segments, manual times ---------- */
+.btn-secondary {
+  display: inline-block; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px;
+  background: var(--bg); color: var(--ink); font: inherit; font-size: 14px; cursor: pointer;
+}
+.btn-secondary:hover { border-color: var(--brand); }
+.scanner-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.scanner-video { width: 100%; max-height: 280px; border-radius: 10px; background: #000; margin-bottom: 8px; }
+.scanner-paste { display: grid; gap: 8px; margin-bottom: 8px; }
+.pass-chip {
+  margin: 14px 0 0; padding: 8px 12px; border-radius: 8px; font-size: 14px;
+  background: var(--bg); border: 1px solid var(--accent);
+}
+.segments { border: 1px solid var(--line); border-radius: 8px; margin: 14px 0 0; padding: 8px 12px; }
+.segments legend { font-size: 14px; font-weight: 600; padding: 0 4px; }
+.segment { display: block; font-weight: 400; margin: 6px 0; }
+.segment input { width: auto; }
+.manual { margin-top: 16px; padding-top: 4px; border-top: 1px solid var(--line); }
+.manual h3 { font-size: 16px; margin: 12px 0 4px; }
+
+/* ---------- Pool page: badges and member actions ---------- */
+.badge {
+  display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px;
+  margin-left: 8px; vertical-align: middle; white-space: nowrap;
+}
+.badge.checked { background: var(--accent); color: var(--bg); }
+.badge.self { background: var(--bg); color: var(--muted); border: 1px solid var(--line); }
+.member-actions { display: flex; gap: 12px; margin-top: 10px; font-size: 13px; }
+.report-form { display: grid; gap: 8px; margin-top: 10px; }
+.report-form select, .report-form textarea { font-size: 14px; }
+.report-form textarea { min-height: 60px; }

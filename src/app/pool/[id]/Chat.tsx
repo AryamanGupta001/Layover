@@ -9,9 +9,10 @@ type Props = {
   userId: string;
   initialMessages: ChatMessage[];
   names: Record<string, string>; // user id -> display name
+  hiddenUserIds: string[]; // people you blocked: never shown
 };
 
-export default function Chat({ poolId, userId, initialMessages, names }: Props) {
+export default function Chat({ poolId, userId, initialMessages, names, hiddenUserIds }: Props) {
   const [supabase] = useState(() => createClient());
   const [messages, setMessages] = useState<ChatMessage[]>(initialMessages);
   const [nameMap, setNameMap] = useState<Record<string, string>>(names);
@@ -82,7 +83,9 @@ export default function Chat({ poolId, userId, initialMessages, names }: Props) 
       <h2>Pool chat</h2>
       <div className="chat-log" ref={logRef}>
         {messages.length === 0 && <p className="muted">No messages yet. Introduce yourself.</p>}
-        {messages.map((msg) => {
+        {messages
+          .filter((msg) => !hiddenUserIds.includes(msg.user_id))
+          .map((msg) => {
           const mine = msg.user_id === userId;
           return (
             <div key={msg.id} className={mine ? "msg mine" : "msg"}>

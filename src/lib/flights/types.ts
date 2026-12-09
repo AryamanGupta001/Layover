@@ -1,28 +1,34 @@
 export type Leg = {
-  airline: string;
-  flightNumber: string;
+  airline: string; // IATA airline code, e.g. "6E"
+  flightNumber: string; // airline code + number, e.g. "6E2345"
+  flightDate: string; // YYYY-MM-DD, local departure date
   originAirport: string; // IATA
   destinationAirport: string; // IATA
-  departureTime: string; // ISO 8601
-  boardingTime: string; // ISO 8601
-  arrivalTime: string; // ISO 8601
+  departureTime: string; // ISO 8601, UTC
+  boardingTime: string; // ISO 8601, UTC. An estimate: no flight API publishes boarding times.
+  arrivalTime: string; // ISO 8601, UTC
+  status: string | null; // provider status text, e.g. "Expected", "EnRoute", "Arrived"
+  dataSource: "api" | "manual";
 };
+
+/** One possible segment when a flight number covers more than one (multi-stop flights). */
+export type Candidate = { origin: string; destination: string; departureTime: string };
 
 export type LookupInput = {
   airline: string;
-  pnr: string;
-  /** Fallback fields for providers that cannot resolve a PNR on its own. */
-  flightNumber?: string;
-  date?: string; // YYYY-MM-DD
-  /** Previous leg of a connecting journey, if any. */
-  previous?: Leg;
+  /** Digits plus an optional suffix letter, without the airline code. */
+  flightNumber: string;
+  /** Local departure date, YYYY-MM-DD. */
+  date: string;
+  /** Departure airport hint, used to pick a segment of a multi-stop flight. */
+  origin?: string;
 };
 
-export type LookupFailure = "not_found" | "needs_flight_details" | "provider_error";
+export type LookupFailure = "not_found" | "ambiguous" | "cancelled" | "provider_error";
 
 export type LookupResult =
   | { ok: true; leg: Leg }
-  | { ok: false; reason: LookupFailure; message: string };
+  | { ok: false; reason: LookupFailure; message: string; candidates?: Candidate[] };
 
 export interface FlightProvider {
   readonly name: string;
